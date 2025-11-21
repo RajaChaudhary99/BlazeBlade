@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nova legends</title>
+
+<style>
+    html { scroll-behavior: smooth; }
+    body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: #000;
+        color: #fff;
+        overflow-x: hidden;
+    }
+
+
+    header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 120px;
+        background: rgba(0,0,0,0.75);
+        backdrop-filter: blur(6px);
+        z-index: 1000;
+    }
+
+    header h1 {
+        color: rgb(234, 224, 224);
+        font-size: 1.7rem;
+        margin: 0;
+    }
+
+    nav {
+        display: flex;
+        gap: 35px;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+        position: relative;
+    }
+
+    nav a:hover { color: #ff1e1e; }
+
+    nav a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        height: 2px;
+        width: 0;
+        background: #ff1e1e;
+        transition: 0.3s;
+    }
+
+    nav a:hover::after { width: 100%; }
+
+    #home {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+        text-align: center;
+
+        padding-top: 150px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .hero-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        transform: translateY(250px);
+        align-items: center;
+    }
+
+    #bg-video {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+        z-index: -1;
+        filter: brightness(65%);
+    }
+
+    #home h2 {
+        font-size: 3.2rem;
+        color: #7ba9ea;
+        text-shadow: 0 0 12px rgb(176, 156, 156);
+    }
+
+    #home p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+
+    .play-btn {
+        width: 200px;
+        cursor: pointer;
+        display: block;
+        margin-top: 40px;
+        transition: 0.3s;
+        filter: drop-shadow(0 0 6px black);
+    }
+
+    .play-btn:hover {
+        transform: scale(1.15);
+        filter: drop-shadow(0 0 20px #0099ff);
+    }
+
+    /* SPIDER LINE */
+    .separator {
+        width: 100%;
+        height: 30px;
+        background: black;
+        position: relative;
+        overflow: hidden;
+        margin-top: -30px;
+    }
+
+    .spider {
+        position: absolute;
+        top: 0px;
+        height: 30px;
+        animation: moveSpider 10s linear infinite;
+    }
+
+    @keyframes moveSpider {
+        from { left: -130px; }
+        to { left: 105%; }
+    }
+
+    /* POWERS SECTION */
+    #characters {
+        padding: 110px 10%;
+        min-height: 100vh;
+        background: url("assets/33.png") no-repeat center/cover;
+        text-align: center;
+    }
+
+    #characters {
+    padding: 110px 10%;
+    min-height: 100vh;
+    background: url("assets/power.jpg") no-repeat center/cover;
+    text-align: center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 in one row */
+    gap: 25px;
+}
+
+
+
+    .card {
+        background: rgba(0,0,0,0.6);
+        padding: 20px;
+        border-radius: 12px;
+        border: 2px solid #ff1e1e;
+        transition: 0.3s ease;
+    }
+
+    .card:hover {
+        transform: scale(1.08);
+        box-shadow: 0 0 20px #ff1e1e;
+    }
+
+    /* FAQ SECTION */
+    #faq {
+        padding: 120px 10%;
+        min-height: 100vh;
+        background: #080808;
+        text-align: center;
+    }
+
+    #faq h2 {
+        font-size: 2.8rem;
+        color: #ff1e1e;
+        margin-bottom: 40px;
+    }
+
+    .faq-box {
+        width: 65%;
+        margin: auto;
+        background: rgba(255,255,255,0.05);
+        padding: 25px;
+        border-radius: 12px;
+    }
+
+    /* FOOTER */
+    footer {
+        background: #000;
+        padding: 25px;
+        text-align: center;
+        border-top: 2px solid #ff1e1e;
+        margin-top: 80px;
+    }
+
+    footer p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.7;
+    }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>NOVA LEGENDS</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#characters">Powers</a>
+        <a href="#faq">FAQ</a>
+        <a href="contact.html">Contact</a>
+
+    </nav>
+</header>
+
+<section id="home">
+    <video id="bg-video" autoplay muted loop playsinline>
+        <source src="assets/Untitled design.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-wrapper">
+        <h2>The Legends are waiting</h2>
+        <p>A 5v5 multiplayer game to become a legend</p>
+
+        <a href="#characters">
+            <img src="assets/play.png" class="play-btn">
+        </a>
+    </div>
+</section>
+
+
+<section id="characters">
+    <h2 style="font-size: 47px;">Powers</h2>
+
+    <div class="grid">
+    <div class="card">
+        <h3>Burst Damage</h3>
+        <p>High-impact abilities that deal massive instant damage.</p>
+    </div>
+
+    <div class="card">
+        <h3>Sustained DPS</h3>
+        <p>Continuous damage output across extended fights.</p>
+    </div>
+
+    <div class="card">
+        <h3>Tankiness</h3>
+        <p>High durability champions built to absorb heavy damage.</p>
+    </div>
+
+    <div class="card">
+        <h3>Utility</h3>
+        <p>Heals, shields, crowd control, and support-focused abilities.</p>
+    </div>
+
+    <div class="card">
+        <h3>Mobility</h3>
+        <p>Movement-based advantages using dashes, blinks, or speed boosts.</p>
+    </div>
+
+    <div class="card">
+        <h3>Range & Zoning</h3>
+        <p>Long-range attacks and area control abilities that dictate positioning.</p>
+    </div>
+</div>
+
+</section>
+
+<section id="faq">
+    <h2>FAQs</h2>
+
+    <div class="faq-box">
+
+        <div class="faq-item">
+            <h3>What is League of Legends?</h3>
+            <p>League of Legends (LoL) is a free-to-play multiplayer online battle arena (MOBA) game where two teams of five players compete to destroy each other's Nexus.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>How many champions are there in League of Legends?</h3>
+            <p>The game features 160+ champions, each offering unique abilities and roles.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Is League of Legends free to play?</h3>
+            <p>Yes. It's completely free. Cosmetic items like skins require payment.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>What are the main roles in the game?</h3>
+            <p>The five core roles are Top Lane, Jungle, Mid Lane, ADC (Bot Carry), and Support.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>What is ARAM mode?</h3>
+            <p>ARAM (All Random All Mid) is a single-lane game mode where players fight in fast-paced 5v5 battles on the Howling Abyss.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>How often does the game update?</h3>
+            <p>A new patch is released roughly every two weeks, including balance changes, fixes, and new skins.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Can I play with friends?</h3>
+            <p>Yes! You can queue with friends for casual or ranked matches depending on rank restrictions.</p>
+        </div>
+
+    </div>
+</section>
+
+
+<footer>
+    <p>© 2025 Spider-Man Fan Game — Made by Dhruv</p>
+</footer>
+
+</body>
+</html>
