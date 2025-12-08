@@ -1,0 +1,112 @@
+body {
+    margin: 0;
+    font-family: "Rajdhani", sans-serif;
+    background: url('https://i.pinimg.com/1200x/43/1c/dd/431cddfc8caba2833f703faacc42746b.jpg') no-repeat center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    width: 80%;
+    max-width: 850px;
+    display: flex;
+    backdrop-filter: blur(6px);
+    background: rgba(0,0,0,0.6);
+    border: 2px solid cyan;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.left-panel {
+    width: 45%;
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.4);
+    border-right: 2px solid cyan;
+}
+
+.left-panel img {
+    width: 100%;
+    border-radius: 10px;
+    border: 2px solid cyan;
+}
+
+.left-panel h2 {
+    color: cyan;
+    margin-top: 15px;
+}
+
+.login-box {
+    width: 55%;
+    padding: 30px 40px;
+    color: white;
+}
+
+.login-box h2 {
+    text-align: center;
+    color: cyan;
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    background: #111;
+    border: 1px solid cyan;
+    border-radius: 5px;
+    color: white;
+}
+
+input:focus {
+    outline: none;
+    border-color: rgb(255, 208, 0);
+}
+button {
+    width: 100%;
+    padding: 12px;
+    background: cyan;
+    border: none;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #000;
+}
+
+button:hover {
+    background: #00eaff;
+}
+
+.signup {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.signup a {
+    color: cyan;
+    text-decoration: none;
+}
+
+
+
+@media (max-width: 700px) {
+    .container {
+        flex-direction: column;
+        width: 90%;
+    }
+
+    .left-panel {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid cyan;
+    }
+
+    .login-box {
+        width: 100%;
+        padding: 20px;
+    }
+}

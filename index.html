@@ -4,244 +4,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>nova legends</title>
-
-<style>
-    html { scroll-behavior: smooth; }
-    body {
-        margin: 0;
-        font-family: "Poppins", sans-serif;
-        background: #000;
-        color: #fff;
-        overflow-x: hidden;
-    }
-
-
-    header {
-        position: fixed;
-        top: 0;
-        width: 100%;
-        padding: 20px 40px;
-        display: flex;
-        justify-content: flex-start;
-        align-items: center;
-        gap: 120px;
-        background: rgba(0,0,0,0.75);
-        backdrop-filter: blur(6px);
-        z-index: 1000;
-    }
-
-    header h1 {
-        color: rgb(234, 224, 224);
-        font-size: 1.7rem;
-        margin: 0;
-    }
-
-    nav {
-        display: flex;
-        gap: 35px;
-    }
-
-    nav a {
-        color: white;
-        text-decoration: none;
-        font-size: 18px;
-        position: relative;
-    }
-
-    nav a:hover { color: #ff1e1e; }
-
-    nav a::after {
-        content: "";
-        position: absolute;
-        bottom: -4px;
-        left: 0;
-        height: 2px;
-        width: 0;
-        background: #ff1e1e;
-        transition: 0.3s;
-    }
-
-    nav a:hover::after { width: 100%; }
-
-    #home {
-        position: relative;
-        height: 100vh;
-        width: 100%;
-        overflow: hidden;
-        text-align: center;
-
-        padding-top: 150px;
-        display: flex;
-        justify-content: center;
-        align-items: flex-start;
-    }
-
-    .hero-wrapper {
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-        transform: translateY(250px);
-        align-items: center;
-    }
-
-    #bg-video {
-        position: absolute;
-        top: 0; left: 0;
-        width: 100%; height: 100%;
-        object-fit: cover;
-        z-index: -1;
-        filter: brightness(65%);
-    }
-
-    #home h2 {
-        font-size: 3.2rem;
-        color: #7ba9ea;
-        text-shadow: 0 0 12px rgb(176, 156, 156);
-    }
-
-    #home p {
-        font-size: 1.2rem;
-        opacity: 0.9;
-    }
-
-    .play-btn {
-        width: 200px;
-        cursor: pointer;
-        display: block;
-        margin-top: 40px;
-        transition: 0.3s;
-        filter: drop-shadow(0 0 6px black);
-    }
-
-    .play-btn:hover {
-        transform: scale(1.15);
-        filter: drop-shadow(0 0 20px #0099ff);
-    }
-
-    /* SPIDER LINE */
-    .separator {
-        width: 100%;
-        height: 30px;
-        background: black;
-        position: relative;
-        overflow: hidden;
-        margin-top: -30px;
-    }
-
-    .spider {
-        position: absolute;
-        top: 0px;
-        height: 30px;
-        animation: moveSpider 10s linear infinite;
-    }
-
-    @keyframes moveSpider {
-        from { left: -130px; }
-        to { left: 105%; }
-    }
-
-    /* POWERS SECTION */
-    #characters {
-        padding: 110px 10%;
-        min-height: 100vh;
-        background: url("assets/33.png") no-repeat center/cover;
-        text-align: center;
-    }
-
-    #characters {
-    padding: 110px 10%;
-    min-height: 100vh;
-    background: url("assets/power.jpg") no-repeat center/cover;
-    text-align: center;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 in one row */
-    gap: 25px;
-}
+<link href="index.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=FONT_NAME&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 
 
-    .card {
-        background: rgba(0,0,0,0.6);
-        padding: 20px;
-        border-radius: 12px;
-        border: 2px solid #ff1e1e;
-        transition: 0.3s ease;
-    }
 
-    .card:hover {
-        transform: scale(1.08);
-        box-shadow: 0 0 20px #ff1e1e;
-    }
 
-    /* FAQ SECTION */
-    #faq {
-        padding: 120px 10%;
-        min-height: 100vh;
-        background: #080808;
-        text-align: center;
-    }
-
-    #faq h2 {
-        font-size: 2.8rem;
-        color: #ff1e1e;
-        margin-bottom: 40px;
-    }
-
-    .faq-box {
-        width: 65%;
-        margin: auto;
-        background: rgba(255,255,255,0.05);
-        padding: 25px;
-        border-radius: 12px;
-    }
-
-    /* FOOTER */
-    footer {
-        background: #000;
-        padding: 25px;
-        text-align: center;
-        border-top: 2px solid #ff1e1e;
-        margin-top: 80px;
-    }
-
-    footer p {
-        margin: 0;
-        font-size: 1rem;
-        opacity: 0.7;
-    }
-
-</style>
 </head>
 
 <body>
-
+<section class="hero">
 <header>
     <h1>NOVA LEGENDS</h1>
     <nav>
-        <a href="#home">Home</a>
-        <a href="#characters">Powers</a>
-        <a href="#faq">FAQ</a>
-        <a href="contact.html">Contact</a>
+        <a class="active" href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="login.html" target="_blank">Login</a>
+        <a href="contact.html" target="_blank">Contact</a>
 
     </nav>
 </header>
 
 <section id="home">
     <video id="bg-video" autoplay muted loop playsinline>
-        <source src="assets/Untitled design.mp4" type="video/mp4">
+        <source src="video.mp4" type="video/mp4">
     </video>
 
     <div class="hero-wrapper">
-        <h2>The Legends are waiting</h2>
-        <p>A 5v5 multiplayer game to become a legend</p>
-
-        <a href="#characters">
-            <img src="assets/play.png" class="play-btn">
-        </a>
+        <h2>The Legends are Waiting</h2>
+        <p>Keep Calm & Let The Game Begin</p>
+        <a href="login.html" target="_blank"><button>PLAY FOR FREE</button></a>
+       
     </div>
+</section>
 </section>
 
 
@@ -279,6 +79,15 @@
         <p>Long-range attacks and area control abilities that dictate positioning.</p>
     </div>
 </div>
+<div></div>
+<div class="post">
+    <img src="https://i.pinimg.com/736x/0f/26/e2/0f26e22e2f53dc5e04b0c195f8933740.jpg" height="380px" >
+    </div>
+
+    <div class="text">
+        <p>In the world of Nova Legends -<br>Power awakens in those who dare. <br>Begin your legend today.</p>
+    </div>
+    
 
 </section>
 
@@ -323,12 +132,45 @@
         </div>
 
     </div>
+    
 </section>
 
 
+
+
 <footer>
-    <p>© 2025 Spider-Man Fan Game — Made by Dhruv</p>
+    <div class="footer_part">
+        <footer>
+            <div class="foot1">
+                <p>FIND US ON</p>
+                <i class="fa-brands fa-square-youtube "></i>
+                <i class="fa-brands fa-square-facebook "></i>
+                <i class="fa-brands fa-x-twitter"></i>
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-discord"></i>
+                <i class="fa-brands fa-twitch"></i>
+                <i class="fa-brands fa-linkedin"></i>
+                
+                <div class="line-foot1"></div>
+            </div>
+
+            <div class="terms">
+                <a href="#" class="term-link"><span>Terms of Use & Privacy Policy</span></a>
+                <a href="#" class="term-link">Careers</a>
+                <a href="#" class="term-link">User agreement</a>
+                <a href="#" class="term-link">Community Guidelines</a>
+                <a href="#" class="term-link">Cookie Declaration</a>
+            </div>
+            <div class="copyright">
+                <p>© 2024 Nova Legends | All rights reserved || Made By Raja</p>
 </footer>
+
+<script>
+    let x = document.querySelector("button")
+    x.addEventListener("click", () => {
+        alert("Do You Want To Login?")
+    })
+</script>
 
 </body>
 </html>
